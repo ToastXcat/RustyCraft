@@ -1,0 +1,5 @@
+/target
+/steel-server
+/steel-backups
+*.log
+.env
