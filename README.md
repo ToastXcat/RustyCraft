@@ -1,29 +1,44 @@
 # RustyCraft
 
-A local web dashboard for running a [SteelMC](https://github.com/Steel-Foundation/SteelMC) Minecraft server.
+A local web dashboard for running Minecraft servers on your own computer.
 
 ## Features
 
-- Download, start, stop, restart and update SteelMC
-- Live console with commands
-- Backups and restore
-- File manager
-- Optional [playit.gg](https://playit.gg) tunnel
-- Auto update and download progress
+- Multiple servers: SteelMC, Pumpkin, Paper, Purpur, Fabric and vanilla
+- A version selector for each server
+- Start, stop, restart and update, with a live console
+- Backups, restore and a file manager
+- Optional playit.gg tunnel with its own console
 
-## Run
+## Install (Debian)
 
-Install [Rust](https://rustup.rs), then:
+You need [Rust](https://rustup.rs) and these packages:
+
+```sh
+sudo apt install git build-essential cmake pkg-config libssl-dev
+```
+
+Paper, Purpur, Fabric and vanilla also need Java. New Minecraft versions need Java 25.
+
+Download the zip from Releases, unzip it, then run this inside the folder:
 
 ```sh
 cargo run --release
 ```
 
-Open <http://localhost:3000>. Run the command from the project folder, where server data is stored.
+Open <http://localhost:3000>.
+
+## How to use
+
+1. Click **+ New server**, then pick a name and type.
+2. Choose a version, or keep **Latest version**.
+3. Click **Download**, then **Start**.
+4. To let friends join, start playit.gg, approve the link and create a Minecraft tunnel on playit.gg.
 
 ## Notes
 
-- SteelMC is pre-alpha. Keep backups.
-- The dashboard has no password. Do not expose port 3000 to the internet.
-- Automatic playit.gg setup supports Windows and Linux.
-- Not affiliated with SteelMC, playit.gg, Mojang or Microsoft.
+- Only one server runs at a time.
+- Pumpkin may need to build from source, which takes a long time.
+- The dashboard has no password, so don't expose port 3000 to the internet.
+- Back up your worlds before changing versions.
+- Not affiliated with Mojang, Microsoft, playit.gg or any server project.
