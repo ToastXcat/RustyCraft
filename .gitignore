@@ -1,0 +1,7 @@
+/target
+/steel-server
+/steel-backups
+/playit/
+/auto-update-off
+*.log
+.env
