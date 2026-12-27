@@ -42,3 +42,46 @@ Open <http://localhost:3000>.
 - The dashboard has no password, so don't expose port 3000 to the internet.
 - Back up your worlds before changing versions.
 - Not affiliated with Mojang, Microsoft, playit.gg or any server project.
+
+# Optional
+
+## Start and stop commands (Linux)
+
+This adds `rustycraft-start` and `rustycraft-stop` to your terminal. It assumes RustyCraft is in `~/RustyCraft`, so change that path if yours is elsewhere. Run this once:
+
+```sh
+sudo apt install curl
+
+cat > ~/.rustycraft.sh <<'EOF'
+rustycraft-start() {
+  if pgrep -x rustycraft >/dev/null; then echo "Already running."; return; fi
+  (cd "$HOME/RustyCraft" && cargo build --release &&
+    { nohup ./target/release/rustycraft > rustycraft.log 2>&1 & } &&
+    echo "Open http://localhost:3000")
+}
+rustycraft-stop() {
+  curl -s -X POST http://localhost:3000/api/stop; echo
+  curl -s -X POST http://localhost:3000/api/playit/stop; echo
+  pkill -x rustycraft && echo "RustyCraft stopped."
+}
+EOF
+
+grep -q rustycraft.sh ~/.bashrc || echo '. ~/.rustycraft.sh' >> ~/.bashrc
+. ~/.rustycraft.sh
+```
+
+### Start
+
+```sh
+rustycraft-start
+```
+
+Then open <http://localhost:3000>, pick your server and click **Start**. RustyCraft keeps running if you close the terminal.
+
+### Stop
+
+```sh
+rustycraft-stop
+```
+
+This stops your Minecraft server, playit.gg and RustyCraft.
